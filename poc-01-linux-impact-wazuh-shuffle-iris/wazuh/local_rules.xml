@@ -39,4 +39,35 @@
     </mitre>
   </rule>
 
+  <rule id="100404" level="13">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^impact_systemctl$</field>
+    <field name="audit.execve.a1">^stop$|^kill$|^disable$|^mask$</field>
+    <list field="audit.execve.a2" lookup="match_key">etc/lists/protected-services</list>
+    <description>Protected service $(audit.execve.a2) targeted with "systemctl $(audit.execve.a1)" (auid $(audit.auid)). Possible service disruption.</description>
+    <mitre>
+      <id>T1489</id>
+    </mitre>
+  </rule>
+
+  <rule id="100405" level="10">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^impact_svc_stop$</field>
+    <field name="audit.execve.a0" type="pcre2">^(?:\S*/)?(?:pkill|killall)$</field>
+    <description>Processes killed by name with $(audit.execve.a0) (auid $(audit.auid)): $(audit.execve.a1) $(audit.execve.a2) $(audit.execve.a3). Possible service stop.</description>
+    <mitre>
+      <id>T1489</id>
+    </mitre>
+  </rule>
+
+  <rule id="100406" level="10">
+    <if_sid>80700, 92600</if_sid>
+    <field name="audit.syscall" type="pcre2">^(?:62|200|234|424|37|238|270)$</field>
+    <regex type="pcre2">^(?=.*key="impact_kill")(?=.*type=OBJ_PID [^ ]+ opid=\d+ oauid=-1 )(?!.* syscall=(?:62|200|424|37|238) success=\S+ exit=\S+ a0=\S+ a1=0 )(?!.* syscall=(?:234|270) success=\S+ exit=\S+ a0=\S+ a1=\S+ a2=0 )</regex>
+    <description>Process started by the system received a signal from a user session (auid $(audit.auid), command $(audit.command)). Possible service stop.</description>
+    <mitre>
+      <id>T1489</id>
+    </mitre>
+  </rule>
+
 </group>

@@ -14,8 +14,6 @@ Cada carpeta `poc-XX-*` es autocontenida e incluye su propio `README.md`, reglas
 | :--------- | :------------------------------------------------------------------------------ | :--------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------- |
 | **PoC-01** | Detección de Impacto en Linux con Wazuh + Automatización en Shuffle + DFIR-IRIS | Logs auth/`auditd`, reglas Wazuh, bloqueo IP, caso en IRIS | `T1485 Data destruction` / `T1489 Service stop` / `T1490 Inhibit system recovery` / `T1529 System shutdown/reboot` / `T1561 Disk wipe` / `T1531 Account access removal` | [`poc-01-soc-lab-wazuh-shuffle-iris/`](poc-01-linux-impact-wazuh-shuffle-iris//README.md) |
 
-         |
-
 ---
 
 ## Base Compartida del Laboratorio
