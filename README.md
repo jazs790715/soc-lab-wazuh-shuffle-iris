@@ -12,9 +12,12 @@ Cada carpeta `poc-XX-*` es autocontenida e incluye su propio `README.md`, reglas
 
 | PoC | Escenario | Enfoque técnico | MITRE ATT&CK | Carpeta |
 | :--- | :--- | :--- | :--- | :--- |
-| **PoC-01** | Fuerza bruta y acceso sospechoso SSH en Linux | Logs auth/`auditd`, reglas Wazuh, bloqueo IP, caso en IRIS | `T1110` / `T1078` | [`poc-01-ssh-bruteforce-linux/`](poc-01-ssh-bruteforce-linux/README.md) |
-| **PoC-02** | Ejecución sospechosa en endpoint Windows | Event Logs/Sysmon/procesos, aislamiento de host/cuenta, IRIS | `T1059` | [`poc-02-suspicious-execution-windows/`](poc-02-suspicious-execution-windows/README.md) |
-| **PoC-03** | Escaneo de puertos y actividad anómala en red | Telemetría de red/firewall, contención de origen, análisis de tráfico | `T1046` | [`poc-03-network-portscan-lateral/`](poc-03-network-portscan-lateral/README.md) |
+| **PoC-01** | Detección de técnicas de impacto comunes en Linux con Wazuh  simulando la tactica MITRE ATT&CK TA0040 y las tecnicas T1485 Data destruction
+T1489 Service stop
+T1490 Inhibit system recovery
+T1529 System shutdown/reboot
+T1561 Disk wipe
+T1531 Account access removal|
 
 ---
 
