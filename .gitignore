@@ -1,0 +1,17 @@
+# Credenciales y variables de entorno
+.env
+*.env
+*secret*
+*token*
+config.json
+
+# Certificados y llaves
+*.key
+*.pem
+*.crt
+
+# Logs crudos y temporales
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
