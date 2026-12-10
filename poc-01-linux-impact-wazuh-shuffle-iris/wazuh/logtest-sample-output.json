@@ -1,0 +1,104 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.10",
+  "_id": "dvwzXqIB-2We4uwOQ-NM",
+  "_version": 1,
+  "_score": null,
+  "_source": {
+    "syscheck": {
+      "uname_after": "root",
+      "mtime_after": "2026-12-10T04:25:42",
+      "size_after": "4096",
+      "gid_after": "0",
+      "mode": "whodata",
+      "path": "/srv/data/invoice_01.csv",
+      "sha1_after": "1ceaf73df40e531df3bfb26b4fb7cd95fb7bff1d",
+      "gname_after": "root",
+      "audit": {
+        "process": {
+          "parent_name": "/usr/bin/bash",
+          "cwd": "/root",
+          "parent_cwd": "/root",
+          "name": "/usr/bin/gnurm",
+          "id": "3756",
+          "ppid": "3711"
+        },
+        "login_user": {
+          "name": "ubuntu",
+          "id": "1000"
+        },
+        "effective_user": {
+          "name": "root",
+          "id": "0"
+        },
+        "user": {
+          "name": "root",
+          "id": "0"
+        },
+        "group": {
+          "name": "root",
+          "id": "0"
+        }
+      },
+      "uid_after": "0",
+      "perm_after": "rw-r--r--",
+      "event": "deleted",
+      "md5_after": "620f0b67a91f7f74151bc5be745b7110",
+      "sha256_after": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "inode_after": 251064
+    },
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.xxx.xxx",
+      "name": "ubuntu-server01",
+      "id": "001"
+    },
+    "previous_output": "File '/srv/data/invoice_15.csv' deleted\nMode: whodata\n\nFile '/srv/data/invoice_05.csv' deleted\nMode: whodata\n\nFile '/srv/data/invoice_03.csv' deleted\nMode: whodata\n\nFile '/srv/data/invoice_02.csv' deleted\nMode: whodata\n\nFile '/srv/data/invoice_16.csv' deleted\nMode: whodata\n\nFile '/srv/data/invoice_06.csv' deleted\nMode: whodata\n\nFile '/srv/data/invoice_04.csv' deleted\nMode: whodata\n\nFile '/srv/data/invoice_09.csv' deleted\nMode: whodata\n\nFile '/srv/data/invoice_08.csv' deleted\nMode: whodata\n\nFile '/srv/data/invoice_14.csv' deleted\nMode: whodata\n\nFile '/srv/data/invoice_12.csv' deleted\nMode: whodata\n",
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "rule": {
+      "firedtimes": 1,
+      "mail": true,
+      "level": 12,
+      "description": "Mass file deletion in a protected data directory by /usr/bin/gnurm. Possible data destruction.",
+      "groups": [
+        "linux_impact"
+      ],
+      "mitre": {
+        "technique": [
+          "Data Destruction"
+        ],
+        "id": [
+          "T1485"
+        ],
+        "tactic": [
+          "Impact"
+        ]
+      },
+      "id": "100403",
+      "frequency": 15
+    },
+    "location": "syscheck",
+    "decoder": {
+      "name": "syscheck_deleted"
+    },
+    "id": "1796876742.86375",
+    "full_log": "File '/srv/data/invoice_01.csv' deleted\nMode: whodata\n",
+    "timestamp": "2026-12-10T04:25:42.597+0000"
+  },
+  "fields": {
+    "syscheck.mtime_after": [
+      "2026-12-10T04:25:42.000Z"
+    ],
+    "timestamp": [
+      "2026-12-10T04:25:42.597Z"
+    ]
+  },
+  "sort": [
+    1796876742597,
+    6
+  ],
+  "isAnchor": true
+}

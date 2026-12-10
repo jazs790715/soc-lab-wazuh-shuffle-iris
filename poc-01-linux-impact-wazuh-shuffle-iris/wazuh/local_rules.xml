@@ -1,0 +1,42 @@
+<group name="linux_impact,">
+
+ <rule id="100400" level="10">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^impact_destruction$</field>
+    <field name="audit.exe">^/usr/bin/shred$</field>
+    <description>shred executed (auid $(audit.auid)) to overwrite data: $(audit.execve.a1) $(audit.execve.a2) $(audit.execve.a3) $(audit.execve.a4). Possible data destruction.</description>
+    <mitre>
+      <id>T1485</id>
+    </mitre>
+  </rule>
+
+  <rule id="100401" level="10">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^impact_destruction$</field>
+    <field name="audit.exe">^/usr/bin/dd$</field>
+    <regex type="pcre2">^(?=.*a\d+="if=/dev/(?:zero|u?random)")(?!.*a\d+="of=/dev/null")</regex>
+    <description>dd executed (auid $(audit.auid)) to overwrite data with zero or random bytes: $(audit.execve.a1) $(audit.execve.a2). Possible data destruction.</description>
+    <mitre>
+      <id>T1485</id>
+    </mitre>
+  </rule>
+
+  <rule id="100402" level="7">
+    <if_sid>553</if_sid>
+    <field name="file" type="pcre2">^/srv/data/</field>
+    <description>File $(file) deleted from a protected data directory by $(process_name) (login user $(audit_name)).</description>
+    <mitre>
+      <id>T1485</id>
+    </mitre>
+  </rule>
+
+  <rule id="100403" level="12" frequency="15" timeframe="60">
+    <if_matched_sid>100402</if_matched_sid>
+    <same_field>process_id</same_field>
+    <description>Mass file deletion in a protected data directory by $(process_name). Possible data destruction.</description>
+    <mitre>
+      <id>T1485</id>
+    </mitre>
+  </rule>
+
+</group>
