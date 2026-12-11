@@ -70,4 +70,34 @@
     </mitre>
   </rule>
 
+  <rule id="100407" level="12">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^impact_recovery$</field>
+    <field name="audit.execve.a0" type="pcre2">^(?:\S*/)?(?:lvremove|vgremove)$</field>
+    <description>LVM volume or snapshot removed with $(audit.execve.a0) (auid $(audit.auid)): $(audit.execve.a1) $(audit.execve.a2). Possible inhibit system recovery.</description>
+    <mitre>
+      <id>T1490</id>
+    </mitre>
+  </rule>
+
+  <rule id="100408" level="12">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^impact_recovery$</field>
+    <field name="audit.execve.a1" type="pcre2">^subvol(?:ume)?$</field>
+    <field name="audit.execve.a2" type="pcre2">^(?:delete|del)$</field>
+    <description>Btrfs subvolume or snapshot deleted (auid $(audit.auid)): $(audit.execve.a3) $(audit.execve.a4). Possible inhibit system recovery.</description>
+    <mitre>
+      <id>T1490</id>
+    </mitre>
+  </rule>
+
+  <rule id="100409" level="10">
+    <if_sid>553</if_sid>
+    <field name="file" type="pcre2">^/var/backups/</field>
+    <description>Backup file $(file) deleted by $(process_name) (login user $(audit_name)). Possible inhibit system recovery.</description>
+    <mitre>
+      <id>T1490</id>
+    </mitre>
+  </rule>
+
 </group>
